@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tlias智能学习辅助系统</title>
+    <style>
+        /* 清除默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 顶部导航栏样式 */
+        .header {
+            background-color: #9d9797;
+            display: flex;/*设置为flex布局,为元素之间提供空间分布和对齐方式*/
+            justify-content: space-between;/*设置为水平方向上的空间分布，左右对齐*/
+            padding: 10px;/*设置左右内边距为10px，上下内边距为10px*/
+            align-items: center;/*设置为垂直方向上的居中对齐*/
+        }
+
+        /* 标题样式 */
+        .header .title {
+            font-weight: bold;/*设置为加粗*/
+            font-size: 24px;
+            color: #fffefe;
+            /*设置字体为楷体*/
+            font-family: "楷体";
+        }
+
+        /* 退出登录链接样式 */
+        .header a {
+            color: #fffefe;
+            text-decoration: none;/*设置为无下划线*/
+            font-size: 14px;
+        }
+
+
+
+
+        /* 搜索表单容器 */
+        .search-form {
+            display: flex;
+
+            flex-wrap: nowrap;/*设置为不换行*/
+            align-items: center;/*设置为垂直方向上的居中对齐*/
+            gap: 20px;/*设置元素之间的间距为20px*/
+            margin: 20px auto;
+        }
+
+
+        /* 输入框和下拉框样式 */
+        .search-form  input[type="text"],
+        .search-form  select {
+            padding: 5px;/*设置内边距为5px*/
+            width: 200px;
+        }
+
+        .search-form button {
+            padding: 5px;/*设置内边距为5px*/
+            margin-right: 10px
+        }
+
+        .btn-group {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        /* 表头样式 */
+        thead {
+            background-color: #fafafa;
+        }
+
+        th {/*表头单元格*/
+            padding: 12px 15px;/*设置内边距为12px，15px*/
+            text-align: left;/*设置为左对齐*/
+            font-weight: 600;/*设置为加粗*/
+            color: #333;
+            border-bottom: 2px solid #e8e8e8;/*设置下边框为2px实线，颜色为#e8e8e8*/
+        }
+
+        /* 表格内容 */
+        td {/*表格单元格*/
+            padding: 12px 15px;
+            border-bottom: 1px solid #e8e8e8;
+            color: #666;
+        }
+
+        /* 行悬停效果 */
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* 头像样式 */
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e8e8e8;
+        }
+
+        /* 操作按钮组 */
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background-color: #1890ff;
+            color: #fff;
+        }
+
+        .btn-edit:hover {
+            background-color: #40a9ff;
+        }
+
+        .btn-delete {
+            background-color: #ff4d4f;
+            color: #fff;
+        }
+
+        .btn-delete:hover {
+            background-color: #ff7875;
+        }
+     
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <span class="title">Tlias智能学习辅助系统</span>
+        <a href="#" >退出登录</a>
+    </div>
+
+    <!-- 搜索表单区域 -->
+        <form class="search-form" action="/search" method="post">
+            <!-- 姓名输入框 -->
+                <div>
+                 <!--<label>提高用户体验，点击标签可以聚焦到输入框上-->
+                <label for="name">姓名:</label>
+                <input type="text" id="name" placeholder="请输入姓名">
+                <!--for="name" 与 id="name" 关联,点击标签可以聚焦到输入框上-->
+                </div>
+
+
+            <!-- 性别下拉选择 -->
+                
+                <div>
+                    <label for="gender">性别:</label>
+                <select id="gender" name="gender">
+                    <option value=""></option>
+                    <option value="1">男</option>
+                    <option value="2">女</option>
+                </select>
+                </div>
+                
+
+            <!-- 职位下拉选择 -->
+                
+                <div>
+                    <label for="job">职位:</label>
+                <select id="job">
+                    <option value=""></option>
+                    <option value="1">班主任</option>
+                    <option value="2">讲师</option>
+                    <option value="3">学工主管</option>
+                    <option value="4">教研主管</option>
+                    <option value="5">咨询师</option>
+                </select>
+                </div>
+
+
+            <!-- 操作按钮 -->
+                <div class="btn-group">
+                <button type="button" >查询</button>
+                <button type="reset" >清空</button>
+                </div>
+
+        </form>
+
+     <!-- 表格展示区域 -->
+      <!-- <table> 定义表格整体
+            <thead> 定义表头
+            <tbody> 定义表格主体
+            <tr> 定义行
+            <th> 定义表头单元格
+            <td> 定义表格单元格 -->
+    <div class="table-container">
+        <table>
+            <!-- 定义表头 -->
+            <thead>
+                <!-- 定义行 -->
+                <tr>
+                    <!-- 定义表头单元格  -->
+                    <th>姓名</th>
+                    <th>性别</th>
+                    <th>头像</th>
+                    <th>职位</th>
+                    <th>入职日期</th>
+                    <th>最后操作时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <!-- 定义表格主体 -->
+            <tbody>
+                <!-- 第一条数据：令狐冲 -->
+                <tr>
+                    <!-- 定义表格单元格 -->
+                    <td>令狐冲</td>
+                    <td>男</td>
+                    <td><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=linghuchong" alt="令狐冲" class="avatar"></td>
+                    <td>讲师</td>
+                    <td>2023-03-15</td>
+                    <td>2024-01-15 14:30:25</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-edit">编辑</button>
+                            <button class="btn btn-delete">删除</button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 第二条数据：任盈盈 -->
+                <tr>
+                    <td>任盈盈</td>
+                    <td>女</td>
+                    <td><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=renyingying" alt="任盈盈" class="avatar"></td>
+                    <td>班主任</td>
+                    <td>2023-05-20</td>
+                    <td>2024-01-14 09:15:42</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-edit">编辑</button>
+                            <button class="btn btn-delete">删除</button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 第三条数据：岳不群 -->
+                <tr>
+                    <td>岳不群</td>
+                    <td>男</td>
+                    <td><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=yuebuqun" alt="岳不群" class="avatar"></td>
+                    <td>教研主管</td>
+                    <td>2022-11-08</td>
+                    <td>2024-01-13 16:45:18</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-edit">编辑</button>
+                            <button class="btn btn-delete">删除</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

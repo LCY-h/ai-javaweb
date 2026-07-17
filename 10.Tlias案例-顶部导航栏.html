@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tlias智能学习辅助系统</title>
+    <style>
+        /* 清除默认样式 */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 顶部导航栏样式 */
+        .header {
+            background-color: #9d9797;
+            display: flex;/*设置为flex布局,为元素之间提供空间分布和对齐方式*/
+            justify-content: space-between;/*设置为水平方向上的空间分布，左右对齐*/
+            padding: 10px;/*设置左右内边距为10px，上下内边距为10px*/
+            align-items: center;/*设置为垂直方向上的居中对齐*/
+        }
+
+        /*
+        display:
+                 flex;/*设置为flex布局，弹性布局
+        justify-content: /*子元素在主轴方向上的对齐方式
+                space-between;/*先两边贴边，再平均分布
+                space-around;/*设置为水平方向上的空间分布，平均分布
+                flex-start;/*设置为水平方向上的空间分布，左对齐
+                flex-end;/*设置为水平方向上的空间分布，右对齐
+                center;/*设置为水平方向上的居中对齐
+        flex-direction: /*设置为主轴
+                row;/*设置为水平方向上的布局
+                column;/*设置为垂直方向上的布局
+        */
+
+        /* 标题样式 */
+        .header .title {
+            font-weight: bold;/*设置为加粗*/
+            font-size: 24px;
+            color: #fffefe;
+            /*设置字体为楷体*/
+            font-family: "楷体";
+        }
+
+        /* 退出登录链接样式 */
+        .header a {
+            color: #fffefe;
+            text-decoration: none;/*设置为无下划线*/
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <span class="title">Tlias智能学习辅助系统</span>
+        <a href="#" >退出登录</a>
+    </div>
+</body>
+</html>
